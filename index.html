@@ -1,0 +1,90 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Калькулятор по теории вероятности</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="container">
+      <h1>Калькулятор по теории вероятности</h1>
+      <p>
+        Быстрые вычисления по формулам Бернулли, Лапласа, Пуассона и работа с
+        дискретным рядом распределения.
+      </p>
+    </header>
+
+    <main class="container grid">
+      <section class="card">
+        <h2>1) Формула Бернулли (точная)</h2>
+        <p class="formula">P(X = k) = C(n, k) · p<sup>k</sup> · (1 - p)<sup>n-k</sup></p>
+        <div class="row">
+          <label>n <input id="b-n" type="number" min="0" step="1" value="10" /></label>
+          <label>k <input id="b-k" type="number" min="0" step="1" value="3" /></label>
+          <label>p <input id="b-p" type="number" min="0" max="1" step="0.01" value="0.4" /></label>
+        </div>
+        <button id="b-calc">Посчитать</button>
+        <p id="b-result" class="result">—</p>
+      </section>
+
+      <section class="card">
+        <h2>2) Локальная формула Лапласа (приближение)</h2>
+        <p class="formula">
+          P(X = k) ≈ 1 / √(npq) · φ(x), x = (k - np) / √(npq), q = 1 - p
+        </p>
+        <div class="row">
+          <label>n <input id="l-n" type="number" min="1" step="1" value="200" /></label>
+          <label>k <input id="l-k" type="number" min="0" step="1" value="90" /></label>
+          <label>p <input id="l-p" type="number" min="0" max="1" step="0.01" value="0.45" /></label>
+        </div>
+        <button id="l-calc">Посчитать</button>
+        <p id="l-result" class="result">—</p>
+      </section>
+
+      <section class="card">
+        <h2>3) Формула Пуассона (приближение)</h2>
+        <p class="formula">P(X = k) = e<sup>-λ</sup> · λ<sup>k</sup> / k!, где λ = np</p>
+        <div class="row">
+          <label>k <input id="p-k" type="number" min="0" step="1" value="2" /></label>
+          <label>λ <input id="p-lambda" type="number" min="0" step="0.01" value="2.5" /></label>
+        </div>
+        <button id="p-calc">Посчитать</button>
+        <p id="p-result" class="result">—</p>
+      </section>
+
+      <section class="card card-wide">
+        <h2>4) Ряд распределения, M(X) и σ(X)</h2>
+        <p>Введите значения случайной величины x<sub>i</sub> и вероятности p<sub>i</sub>.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>x<sub>i</sub></th>
+              <th>p<sub>i</sub></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="dist-body"></tbody>
+        </table>
+
+        <div class="row">
+          <button id="add-row">Добавить строку</button>
+          <button id="calc-dist">Посчитать M и σ</button>
+        </div>
+
+        <div class="result-box">
+          <p id="dist-sum">Сумма вероятностей: —</p>
+          <p id="dist-math">Математическое ожидание M(X): —</p>
+          <p id="dist-std">Среднеквадратическое отклонение σ(X): —</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <small>Подсказка: для корректного ряда распределения сумма p<sub>i</sub> должна быть равна 1.</small>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
